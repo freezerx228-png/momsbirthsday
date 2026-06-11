@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Мама, с днём рождения! 💐 14.06 — 40 лет</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fde9f0 0%, #fce4ec 40%, #fff9e6 100%);
+            background-attachment: fixed;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Декоративные лепестки */
+        .petal {
+            position: fixed;
+            background: radial-gradient(circle at 20% 30%, #ffb7c5, #f06292);
+            width: 30px;
+            height: 30px;
+            border-radius: 100% 0 100% 0;
+            opacity: 0.25;
+            filter: blur(1px);
+            pointer-events: none;
+            z-index: 0;
+            animation: floatPetal 8s ease-in-out infinite;
+        }
+
+        @keyframes floatPetal {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(5deg); }
+            50% { transform: translateY(-8px) rotate(-3deg); }
+            75% { transform: translateY(-20px) rotate(7deg); }
+        }
+
+        /* Летящие сердечки */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 2rem;
+            animation: heartFly 3s ease-out forwards;
+        }
+
+        @keyframes heartFly {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5) rotate(0deg);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(-200px) scale(1.2) rotate(180deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-400px) scale(0.3) rotate(360deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Основная открытка */
+        .card {
+            background: rgba(255, 248, 250, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: linear-gradient(135deg, rgba(255,245,248,0.85) 0%, rgba(255,255,255,0.7) 100%);
+            border-radius: 48px;
+            padding: 50px 35px;
+            box-shadow: 0 35px 70px rgba(180, 100, 120, 0.2),
+                        0 10px 25px rgba(0, 0, 0, 0.05),
+                        inset 0 1px 0 rgba(255,255,255,0.8);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        .flowers-emoji {
+            font-size: clamp(2.5rem, 5vw, 3.2rem);
+            letter-spacing: 0.2em;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 6px 8px rgba(255, 150, 160, 0.4));
+        }
+
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.5rem, 6vw, 3.8rem);
+            font-weight: 700;
+            color: #b3446c;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.7);
+            word-break: break-word;
+        }
+
+        .sub-greeting {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.2rem);
+            font-weight: 500;
+            color: #c96b8b;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 36px;
+            padding: 25px 22px;
+            margin: 20px 0 28px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 8px 18px rgba(170, 90, 110, 0.1);
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #4a2c38;
+            line-height: 1.7;
+            font-weight: 400;
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .message-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 24px rgba(170, 90, 110, 0.15);
+        }
+
+        .message-box p {
+            margin-bottom: 16px;
+        }
+
+        .message-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight {
+            font-weight: 600;
+            color: #b13e5e;
+            background: rgba(255, 225, 235, 0.6);
+            padding: 0 6px;
+            border-radius: 8px;
+        }
+
+        .signature {
+            margin-top: 20px;
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.3rem);
+            color: #b3446c;
+            text-align: right;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            border-top: 1px dashed #e7b7c9;
+            padding-top: 18px;
+        }
+
+        .btn {
+            background: #e57898;
+            border: none;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            padding: 14px 32px;
+            border-radius: 50px;
+            margin-top: 12px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #e57898, #c25479);
+            box-shadow: 0 10px 18px -8px rgba(180, 70, 100, 0.5);
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(255,255,255,0.3);
+            width: auto;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ec8baa, #d16484);
+            box-shadow: 0 14px 22px -8px rgba(170, 60, 100, 0.6);
+            transform: scale(1.05);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        .date-tag {
+            margin-top: 18px;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            color: #b28295;
+            letter-spacing: 1px;
+        }
+
+        /* Галерея фотографий */
+        .gallery-section {
+            background: rgba(255, 248, 250, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: linear-gradient(135deg, rgba(255,245,248,0.85) 0%, rgba(255,255,255,0.7) 100%);
+            border-radius: 48px;
+            padding: 40px 30px;
+            box-shadow: 0 35px 70px rgba(180, 100, 120, 0.2),
+                        0 10px 25px rgba(0, 0, 0, 0.05),
+                        inset 0 1px 0 rgba(255,255,255,0.8);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-section:hover {
+            transform: scale(1.01);
+        }
+
+        .gallery-title {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: #b3446c;
+            margin-bottom: 10px;
+        }
+
+        .gallery-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            color: #9e6b7a;
+            margin-bottom: 25px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1 / 1;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(150, 80, 100, 0.2);
+            transition: all 0.35s ease;
+            cursor: pointer;
+            background: #fce4ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid rgba(255, 255, 255, 0.7);
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 18px 30px rgba(160, 70, 90, 0.35);
+            border-color: #f8bbd0;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Секция "Тёплые воспоминания" */
+        .memories-section {
+            background: rgba(255, 248, 250, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: linear-gradient(135deg, rgba(255,245,248,0.85) 0%, rgba(255,255,255,0.7) 100%);
+            border-radius: 48px;
+            padding: 40px 30px;
+            box-shadow: 0 35px 70px rgba(180, 100, 120, 0.2),
+                        0 10px 25px rgba(0, 0, 0, 0.05),
+                        inset 0 1px 0 rgba(255,255,255,0.8);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: transform 0.4s ease;
+        }
+
+        .memories-section:hover {
+            transform: scale(1.01);
+        }
+
+        .memories-title {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: #b3446c;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .memory-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .memory-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 18px 20px;
+            border: 1px solid rgba(255, 220, 230, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .memory-item:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateX(4px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(160, 80, 100, 0.15);
+        }
+
+        .memory-emoji {
+            font-size: 2.2rem;
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fce4ec;
+            border-radius: 18px;
+        }
+
+        .memory-text {
+            font-size: clamp(0.95rem, 2.2vw, 1.05rem);
+            color: #4a2c38;
+            line-height: 1.6;
+        }
+
+        .memory-text strong {
+            color: #b3446c;
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1.05em;
+        }
+
+        /* Секция пожеланий от сына */
+        .wishes-section {
+            background: rgba(255, 248, 250, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: linear-gradient(135deg, rgba(255,245,248,0.85) 0%, rgba(255,255,255,0.7) 100%);
+            border-radius: 48px;
+            padding: 40px 30px;
+            box-shadow: 0 35px 70px rgba(180, 100, 120, 0.2),
+                        0 10px 25px rgba(0, 0, 0, 0.05),
+                        inset 0 1px 0 rgba(255,255,255,0.8);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            text-align: center;
+            transition: transform 0.4s ease;
+        }
+
+        .wishes-section:hover {
+            transform: scale(1.01);
+        }
+
+        .wishes-title {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: #b3446c;
+            margin-bottom: 20px;
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 14px;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 24px;
+            padding: 22px 14px;
+            border: 1px solid rgba(255, 220, 230, 0.8);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .wish-card:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 12px 22px rgba(160, 80, 100, 0.2);
+        }
+
+        .wish-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .wish-text {
+            font-size: 0.95rem;
+            color: #5a3a44;
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .wish-author {
+            font-size: 0.8rem;
+            color: #b28295;
+            margin-top: 6px;
+            font-style: italic;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 600px) {
+            .card {
+                padding: 35px 20px;
+                border-radius: 38px;
+            }
+
+            .gallery-section,
+            .memories-section,
+            .wishes-section {
+                padding: 30px 18px;
+                border-radius: 38px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .gallery-item {
+                border-radius: 18px;
+            }
+
+            .message-box {
+                padding: 18px 15px;
+                border-radius: 28px;
+            }
+
+            .memory-item {
+                padding: 14px 15px;
+                gap: 12px;
+            }
+
+            .memory-emoji {
+                width: 40px;
+                height: 40px;
+                font-size: 1.6rem;
+                border-radius: 14px;
+            }
+
+            .wishes-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .btn {
+                min-width: 160px;
+                padding: 12px 24px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .wishes-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+
+            .wish-card {
+                padding: 16px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Лепестки создаются через JS -->
+    <div class="container">
+
+        <!-- Основная открытка -->
+        <div class="card">
+            <div class="flowers-emoji">🌸✨🌷✨🌸</div>
+            <h1>С днём рождения,<br>Мама!</h1>
+            <div class="sub-greeting">14 июня — тебе 40 лет! 💖</div>
+
+            <div class="message-box">
+                <p>💖 <span class="highlight">Моя родная мама</span></p>
+                <p>Сегодня, <strong>14 июня</strong>, тебе исполняется <strong>40 лет</strong> — прекрасная дата! И я хочу сказать тебе то, что чувствую каждый день: ты — удивительный человек. Твои золотые руки творят чудеса: раньше ты создавала невероятные десерты и торты, которые были настоящими произведениями искусства, а теперь ты даришь людям здоровье и расслабление своим массажем. Ты умеешь делать мир лучше — и через кондитерское дело, и через заботу о теле и душе.</p>
+                <p>Я восхищаюсь твоей силой, нежностью и умением находить красоту во всём. Ты научила меня главному: любить искренне, работать с душой и никогда не сдаваться. Спасибо тебе за каждый твой совет, за каждое объятие и за то, что ты просто есть.</p>
+                <p>В 40 лет ты цветёшь, как самый прекрасный цветок. Пусть твои руки никогда не устают, пусть твоё сердце всегда будет спокойным и счастливым, а каждый новый день приносит радость и вдохновение. Ты заслуживаешь всего самого лучшего, и я обещаю быть рядом всегда.</p>
+                <p>🌸 С днём рождения, моя любимая мама! С твоим золотым юбилеем — 40 лет! 🌸</p>
+            </div>
+
+            <div class="signature">Твой любящий сын</div>
+
+            <button class="btn" id="surpriseBtn">🎁 Нажми, мама</button>
+            <div class="date-tag">14 июня — день, когда мир стал лучше</div>
+        </div>
+
+        <!-- Галерея фотографий -->
+        <div class="gallery-section">
+            <div class="gallery-title">📸 Наши счастливые моменты</div>
+            <div class="gallery-subtitle">Здесь хранятся самые тёплые воспоминания</div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Фото 1 -->
+                <div class="gallery-item">
+                    <img src="images/photo1.jpg" alt="Мама Саша">
+                </div>
+                <!-- Фото 2 -->
+                <div class="gallery-item">
+                    <img src="images/photo2.jpg" alt="Мама Саша">
+                </div>
+                <!-- Фото 3 -->
+                <div class="gallery-item">
+                    <img src="images/photo3.jpg" alt="Мама Саша">
+                </div>
+                <!-- Фото 4 -->
+                <div class="gallery-item">
+                    <img src="images/photo4.jpg" alt="Мама Саша">
+                </div>
+                <!-- Фото 5 -->
+                <div class="gallery-item">
+                    <img src="images/photo5.jpg" alt="Мама Саша">
+                </div>
+                <!-- Фото 6 -->
+                <div class="gallery-item">
+                    <img src="images/photo6.jpg" alt="Мама Саша">
+                </div>
+            </div>
+        </div>
+
+        <!-- Тёплые воспоминания -->
+        <div class="memories-section">
+            <div class="memories-title">🌟 Тёплые воспоминания</div>
+            <div class="memory-list">
+                <div class="memory-item">
+                    <div class="memory-emoji">👶</div>
+                    <div class="memory-text">
+                        <strong>Моё детство</strong>
+                        Помню, как ты читала мне сказки перед сном и говорила, что я могу стать кем угодно. Твоя вера в меня сделала меня сильнее.
+                    </div>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-emoji">🎂</div>
+                    <div class="memory-text">
+                        <strong>Твои кондитерские шедевры</strong>
+                        Ты создавала потрясающие торты и десерты — настоящие произведения искусства! Каждый праздник ты превращала в волшебство своими золотыми руками. Твой талант кондитера всегда меня восхищал.
+                    </div>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-emoji">💆‍♀️</div>
+                    <div class="memory-text">
+                        <strong>Твои массажные таланты</strong>
+                        Теперь ты помогаешь людям через массаж — снимаешь усталость, даришь расслабление и здоровье. Твои руки творят чудеса, и я горжусь тем, что ты нашла своё призвание в заботе о других.
+                    </div>
+                </div>
+                <div class="memory-item">
+                    <div class="memory-emoji">💬</div>
+                    <div class="memory-text">
+                        <strong>Твои мудрые советы</strong>
+                        В трудные минуты я всегда вспоминаю твои слова: «Всё будет хорошо, я рядом». И это правда помогает. Твоя поддержка — самое ценное, что у меня есть.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пожелания от сына -->
+        <div class="wishes-section">
+            <div class="wishes-title">💝 Мои пожелания тебе, мама</div>
+            <div class="wishes-grid">
+                <div class="wish-card">
+                    <div class="wish-emoji">💖</div>
+                    <div class="wish-text">Крепкого здоровья и море энергии на каждый день!</div>
+                    <div class="wish-author">— С любовью, твой сын</div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-emoji">🌸</div>
+                    <div class="wish-text">Пусть твои золотые руки никогда не устают творить чудеса!</div>
+                    <div class="wish-author">— С гордостью, твой сын</div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-emoji">✨</div>
+                    <div class="wish-text">Счастья, радости и исполнения всех твоих желаний!</div>
+                    <div class="wish-author">— С нежностью, твой сын</div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-emoji">🌷</div>
+                    <div class="wish-text">Пусть каждый твой день будет наполнен теплом и улыбками!</div>
+                    <div class="wish-author">— С благодарностью, твой сын</div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-emoji">💐</div>
+                    <div class="wish-text">В 40 лет ты прекрасна как никогда — цвети и сияй!</div>
+                    <div class="wish-author">— С восхищением, твой сын</div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-emoji">🦋</div>
+                    <div class="wish-text">Лёгкости, вдохновения и новых прекрасных моментов!</div>
+                    <div class="wish-author">— С любовью, твой сын</div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-emoji">🎀</div>
+                    <div class="wish-text">Пусть твоя душа всегда будет такой же светлой и доброй!</div>
+                    <div class="wish-author">— С теплотой, твой сын</div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-emoji">☀️</div>
+                    <div class="wish-text">Ты — моё солнышко, свети ярко и согревай всех вокруг!</div>
+                    <div class="wish-author">— С обожанием, твой сын</div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-emoji">🌟</div>
+                    <div class="wish-text">Пусть судьба дарит тебе только счастливые сюрпризы и приятные встречи!</div>
+                    <div class="wish-author">— Всем сердцем, твой сын</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Создание декоративных лепестков — 50 штук!
+        function createPetals() {
+            const body = document.body;
+            const colors = [
+                'radial-gradient(circle at 20% 30%, #ffb7c5, #f06292)',
+                'radial-gradient(circle at 30% 20%, #ffd0d8, #f48fb1)',
+                'radial-gradient(circle at 20% 40%, #ffe0e5, #f8bbd0)',
+                'radial-gradient(circle at 25% 35%, #ffc1cc, #ec407a)',
+                'radial-gradient(circle at 15% 25%, #fce4ec, #f8bbd0)',
+                'radial-gradient(circle at 40% 30%, #ffb7c5, #e91e63)'
+            ];
+            for (let i = 0; i < 50; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                const size = Math.floor(Math.random() * 35 + 15);
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.top = `${Math.random() * 100}%`;
+                petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+                petal.style.opacity = (Math.random() * 0.3 + 0.08).toString();
+                petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+                petal.style.animationDuration = `${Math.random() * 10 + 6}s`;
+                petal.style.animationDelay = `${Math.random() * 8}s`;
+                body.appendChild(petal);
+            }
+        }
+
+        // Массовый запуск сердечек по всему экрану
+        function spawnHearts() {
+            const body = document.body;
+            const heartEmojis = ['❤️', '💖', '💕', '💗', '💝', '💘', '🌸', '✨', '💐', '🌷'];
+            const totalHearts = 60; // Количество сердечек за один запуск
+
+            for (let i = 0; i < totalHearts; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('span');
+                    heart.classList.add('floating-heart');
+                    heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.top = `${Math.random() * 60 + 40}%`; // Стартуют из нижней части экрана
+                    heart.style.fontSize = `${Math.random() * 2.5 + 1.5}rem`;
+                    heart.style.animationDuration = `${Math.random() * 2 + 2.5}s`;
+                    heart.style.animationDelay = '0s';
+                    body.appendChild(heart);
+
+                    // Удаляем сердечко после анимации
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3500);
+                }, i * 30); // Небольшая задержка между появлениями для волны
+            }
+        }
+
+        // Сюрприз-кнопка
+        function setupSurprise() {
+            const btn = document.getElementById('surpriseBtn');
+            if (!btn) return;
+            btn.addEventListener('click', () => {
+                const messages = [
+                    '🌸 Ты — чудо, Саша! 🌸',
+                    '✨ Люблю бесконечно ✨',
+                    '💖 Ты лучшая мама 💖',
+                    '🎂 С 40-летием! 🎂',
+                    '🌷 Обнимаю крепко 🌷',
+                    '🦋 Будь счастлива! 🦋',
+                    '💐 Ты прекрасна! 💐',
+                    '🎉 С юбилеем! 🎉'
+                ];
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                btn.textContent = randomMsg;
+                btn.style.background = 'linear-gradient(135deg, #f5a0b5, #d45d7a)';
+
+                // Запускаем массу сердечек!
+                spawnHearts();
+
+                // Через 3 секунды запускаем ещё одну волну
+                setTimeout(() => {
+                    spawnHearts();
+                }, 1500);
+
+                setTimeout(() => {
+                    btn.textContent = '🎁 Нажми, мама';
+                    btn.style.background = 'linear-gradient(135deg, #e57898, #c25479)';
+                }, 2500);
+            });
+        }
+
+        // Лёгкое увеличение фото по клику (для галереи)
+        function setupGalleryClick() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const img = item.querySelector('img');
+                    if (img) {
+                        const overlay = document.createElement('div');
+                        overlay.style.cssText = `
+                            position: fixed;
+                            top: 0; left: 0;
+                            width: 100%; height: 100%;
+                            background: rgba(0,0,0,0.8);
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            z-index: 9999;
+                            cursor: pointer;
+                            backdrop-filter: blur(6px);
+                            -webkit-backdrop-filter: blur(6px);
+                        `;
+                        const bigImg = document.createElement('img');
+                        bigImg.src = img.src;
+                        bigImg.style.cssText = `
+                            max-width: 90%;
+                            max-height: 90%;
+                            border-radius: 24px;
+                            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+                            object-fit: contain;
+                        `;
+                        overlay.appendChild(bigImg);
+                        overlay.addEventListener('click', () => overlay.remove());
+                        document.body.appendChild(overlay);
+                    }
+                });
+            });
+        }
+
+        // Инициализация
+        window.addEventListener('DOMContentLoaded', () => {
+            createPetals();
+            setupSurprise();
+            setupGalleryClick();
+        });
+    </script>
+</body>
+</html>

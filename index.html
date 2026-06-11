@@ -27,6 +27,44 @@
             overflow-x: hidden;
         }
 
+        /* Кнопка управления музыкой */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 180, 200, 0.6);
+            cursor: pointer;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(180, 100, 120, 0.3);
+            transition: all 0.3s ease;
+            color: #b3446c;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(180, 100, 120, 0.4);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .music-toggle.playing {
+            animation: musicPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(180, 100, 120, 0.3); }
+            50% { box-shadow: 0 6px 30px rgba(220, 80, 120, 0.6); }
+        }
+
         /* Декоративные лепестки */
         .petal {
             position: fixed;
@@ -484,6 +522,14 @@
                 min-width: 160px;
                 padding: 12px 24px;
             }
+
+            .music-toggle {
+                top: 15px;
+                right: 15px;
+                width: 42px;
+                height: 42px;
+                font-size: 1.3rem;
+            }
         }
 
         @media (max-width: 380px) {
@@ -504,6 +550,14 @@
     </style>
 </head>
 <body>
+    <!-- Музыка -->
+    <audio id="bgMusic" loop>
+        <source src="images/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Кнопка управления музыкой -->
+    <button class="music-toggle playing" id="musicToggle" title="Включить/выключить музыку">🎵</button>
+
     <!-- Лепестки создаются через JS -->
     <div class="container">
 
@@ -511,10 +565,10 @@
         <div class="card">
             <div class="flowers-emoji">🌸✨🌷✨🌸</div>
             <h1>С днём рождения,<br>Мама!</h1>
-            <div class="sub-greeting">14 июня — тебе 40 лет! 💖</div>
+            <div class="sub-greeting">14 июня — твой день! 💖</div>
 
             <div class="message-box">
-                <p>💖 <span class="highlight">Моя родная мама</span></p>
+                <p>💖 <span class="highlight">Моя родная мама!</span></p>
                 <p>Сегодня, <strong>14 июня</strong>, тебе исполняется <strong>40 лет</strong> — прекрасная дата! И я хочу сказать тебе то, что чувствую каждый день: ты — удивительный человек. Твои золотые руки творят чудеса: раньше ты создавала невероятные десерты и торты, которые были настоящими произведениями искусства, а теперь ты даришь людям здоровье и расслабление своим массажем. Ты умеешь делать мир лучше — и через кондитерское дело, и через заботу о теле и душе.</p>
                 <p>Я восхищаюсь твоей силой, нежностью и умением находить красоту во всём. Ты научила меня главному: любить искренне, работать с душой и никогда не сдаваться. Спасибо тебе за каждый твой совет, за каждое объятие и за то, что ты просто есть.</p>
                 <p>В 40 лет ты цветёшь, как самый прекрасный цветок. Пусть твои руки никогда не устают, пусть твоё сердце всегда будет спокойным и счастливым, а каждый новый день приносит радость и вдохновение. Ты заслуживаешь всего самого лучшего, и я обещаю быть рядом всегда.</p>
@@ -618,11 +672,7 @@
                     <div class="wish-text">Пусть каждый твой день будет наполнен теплом и улыбками!</div>
                     <div class="wish-author">— С благодарностью, твой сын</div>
                 </div>
-                <div class="wish-card">
-                    <div class="wish-emoji">💐</div>
-                    <div class="wish-text">В 40 лет ты прекрасна как никогда — цвети и сияй!</div>
-                    <div class="wish-author">— С восхищением, твой сын</div>
-                </div>
+                <!-- Пятое пожелание (💐 В 40 лет ты прекрасна...) убрано -->
                 <div class="wish-card">
                     <div class="wish-emoji">🦋</div>
                     <div class="wish-text">Лёгкости, вдохновения и новых прекрасных моментов!</div>
@@ -649,7 +699,50 @@
     </div>
 
     <script>
-        // Создание декоративных лепестков — 50 штук!
+        // Музыка
+        const bgMusic = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let isMusicPlaying = false;
+
+        // Попытка автоматического воспроизведения
+        function tryAutoplay() {
+            bgMusic.volume = 0.4;
+            bgMusic.play().then(() => {
+                isMusicPlaying = true;
+                musicToggle.classList.add('playing');
+                musicToggle.textContent = '🎵';
+            }).catch(() => {
+                // Браузер заблокировал автовоспроизведение
+                isMusicPlaying = false;
+                musicToggle.classList.remove('playing');
+                musicToggle.textContent = '🔇';
+            });
+        }
+
+        // Переключение музыки по кнопке
+        musicToggle.addEventListener('click', () => {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                isMusicPlaying = false;
+                musicToggle.classList.remove('playing');
+                musicToggle.textContent = '🔇';
+            } else {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicToggle.classList.add('playing');
+                    musicToggle.textContent = '🎵';
+                }).catch(() => {});
+            }
+        });
+
+        // Повторная попытка при первом клике в любом месте страницы
+        document.addEventListener('click', () => {
+            if (!isMusicPlaying) {
+                tryAutoplay();
+            }
+        }, { once: true });
+
+        // Создание декоративных лепестков — 50 штук
         function createPetals() {
             const body = document.body;
             const colors = [
@@ -677,11 +770,11 @@
             }
         }
 
-        // Массовый запуск сердечек по всему экрану
+        // Массовый запуск сердечек
         function spawnHearts() {
             const body = document.body;
             const heartEmojis = ['❤️', '💖', '💕', '💗', '💝', '💘', '🌸', '✨', '💐', '🌷'];
-            const totalHearts = 60; // Количество сердечек за один запуск
+            const totalHearts = 60;
 
             for (let i = 0; i < totalHearts; i++) {
                 setTimeout(() => {
@@ -689,17 +782,16 @@
                     heart.classList.add('floating-heart');
                     heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
                     heart.style.left = `${Math.random() * 100}%`;
-                    heart.style.top = `${Math.random() * 60 + 40}%`; // Стартуют из нижней части экрана
+                    heart.style.top = `${Math.random() * 60 + 40}%`;
                     heart.style.fontSize = `${Math.random() * 2.5 + 1.5}rem`;
                     heart.style.animationDuration = `${Math.random() * 2 + 2.5}s`;
                     heart.style.animationDelay = '0s';
                     body.appendChild(heart);
 
-                    // Удаляем сердечко после анимации
                     setTimeout(() => {
                         heart.remove();
                     }, 3500);
-                }, i * 30); // Небольшая задержка между появлениями для волны
+                }, i * 30);
             }
         }
 
@@ -709,7 +801,7 @@
             if (!btn) return;
             btn.addEventListener('click', () => {
                 const messages = [
-                    '🌸 Ты — чудо, Саша! 🌸',
+                    '🌸 Ты — чудо, Мама! 🌸',
                     '✨ Люблю бесконечно ✨',
                     '💖 Ты лучшая мама 💖',
                     '🎂 С 40-летием! 🎂',
@@ -722,10 +814,8 @@
                 btn.textContent = randomMsg;
                 btn.style.background = 'linear-gradient(135deg, #f5a0b5, #d45d7a)';
 
-                // Запускаем массу сердечек!
                 spawnHearts();
 
-                // Через 3 секунды запускаем ещё одну волну
                 setTimeout(() => {
                     spawnHearts();
                 }, 1500);
@@ -737,7 +827,7 @@
             });
         }
 
-        // Лёгкое увеличение фото по клику (для галереи)
+        // Открытие фото на весь экран
         function setupGalleryClick() {
             const galleryItems = document.querySelectorAll('.gallery-item');
             galleryItems.forEach(item => {
@@ -777,6 +867,7 @@
 
         // Инициализация
         window.addEventListener('DOMContentLoaded', () => {
+            tryAutoplay();
             createPetals();
             setupSurprise();
             setupGalleryClick();
